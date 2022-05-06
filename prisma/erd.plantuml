@@ -1,0 +1,37 @@
+@startuml
+
+hide circle
+skinparam Linetype ortho
+
+entity Project {
+    *id: <<generated>>
+    ---
+    name: string
+}
+
+entity User {
+    *id: <<generated>>
+    ---
+    name: string
+    email: string
+}
+
+entity Variable {
+    *id: <<generated>>
+    ---
+    key: string
+    value: string
+}
+
+entity ProjectUser {
+    *projectId: string
+    *userId: string
+}
+
+User ||..o{ ProjectUser
+Project ||..|{ ProjectUser
+Project ||..o{ Variable
+
+
+
+@enduml
